@@ -23,8 +23,8 @@ const portfolio = {
     profileImage: "",
   },
   socialLinks: {
-    github: "",
-    linkedin: "",
+    github: "https://github.com/bhavikmarvaniya06",
+    linkedin: "https://www.linkedin.com/in/bhavik-marvaniya/",
     email: "marvaniyabhavik@gmail.com",
     phone: "+91 81286 50667",
   },

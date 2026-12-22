@@ -149,8 +149,8 @@ export default function Contact() {
           </h2>
 
           <p>
-            Have an ambitious idea or a role that needs thoughtful technical
-            thinking? Let&apos;s create something useful together.
+            Have a project, internship, or full-time opportunity in mind?
+            I&apos;d be glad to discuss how we can build something meaningful together.
           </p>
         </motion.div>
 
@@ -162,11 +162,11 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3>Let's talk about your project</h3>
+            <h3>Start a conversation</h3>
 
             <p className="contact-info-description">
-              I'm interested in opportunities related to AI/ML,
-              Data Analytics, Data Science, and Python Development.
+              Open to AI/ML, Data Science, Data Analytics, Python development,
+              and collaborative product ideas.
             </p>
 
             <div className="contact-details">
@@ -196,7 +196,7 @@ export default function Contact() {
 
             <div className="contact-socials">
               <a
-                href="https://github.com/"
+                href="https://github.com/bhavikmarvaniya06"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
@@ -205,7 +205,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/in/bhavik-marvaniya/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
@@ -230,7 +230,7 @@ export default function Contact() {
                     id="contact-name"
                     type="text"
                     name="name"
-                    placeholder="Enter your name"
+                    placeholder="e.g. Alex Morgan"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -243,7 +243,7 @@ export default function Contact() {
                     id="contact-email"
                     type="email"
                     name="email"
-                    placeholder="Enter your email"
+                    placeholder="you@company.com"
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -257,7 +257,7 @@ export default function Contact() {
                   id="contact-subject"
                   type="text"
                   name="subject"
-                  placeholder="What is this about?"
+                  placeholder="Project, role, or collaboration"
                   value={formData.subject}
                   onChange={handleChange}
                   required
@@ -270,7 +270,7 @@ export default function Contact() {
                   id="contact-message"
                   name="message"
                   rows="5"
-                  placeholder="Write your message here..."
+                  placeholder="Tell me about the opportunity or idea..."
                   value={formData.message}
                   onChange={handleChange}
                   required
