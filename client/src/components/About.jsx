@@ -1,8 +1,12 @@
 
 import { motion } from "framer-motion";
-import { ArrowRight, Code2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function About() {
+  const { portfolio } = usePortfolio();
+  const about = portfolio?.about || {};
+
   return (
     <motion.section
       id="about"
@@ -13,25 +17,27 @@ export default function About() {
       transition={{ duration: 0.7 }}
     >
       <div className="about-card">
-        <div className="about-image">
-          <div className="about-image-placeholder">
-            <Code2 size={70} />
-            <span>AI / ML</span>
-          </div>
-        </div>
-
         <div className="about-content">
-          <h2>About Me</h2>
+          <h2>{about.title || "About Me"}</h2>
 
           <p>
-            I'm a passionate AIML student who loves working
-            with data, building machine learning models,
-            and creating real-world applications using
-            Python and modern technologies.
+            {about.description ||
+              "I'm Bhavik Marvaniya, an aspiring AI/ML Developer and Python Developer with a strong interest in building intelligent applications and solving real-world problems through technology."}
           </p>
 
+          <div className="about-beyond">
+            <h3>{about.beyondTitle || "Beyond the Code"}</h3>
+            <p>
+              {about.beyondDescription ||
+                "I enjoy exploring new technologies, solving challenging problems, understanding how intelligent systems work, and turning ideas into working products."}
+            </p>
+            {about.beyondGoal && (
+              <strong>{about.beyondGoal}</strong>
+            )}
+          </div>
+
           <a href="#contact" className="about-btn">
-            More About Me <ArrowRight size={16} />
+            Let's Connect <ArrowRight size={16} />
           </a>
         </div>
       </div>

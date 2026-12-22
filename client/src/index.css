@@ -11,9 +11,13 @@ html {
 }
 
 body {
-  background: #070b18;
-  color: #f8fafc;
-  font-family: Inter, system-ui, sans-serif;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #fbfaf6;
+  color: #11110f;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -26,8 +30,8 @@ button {
 }
 
 ::selection {
-  background: #8b5cf6;
-  color: white;
+  background: #d8cba9;
+  color: #11110f;
 }
 
 @import "tailwindcss";
@@ -65,4 +69,122 @@ button {
 ::selection {
   background: #8b5cf6;
   color: white;
+}
+
+
+/* Theme switch button */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #8b5cf6;
+  border-radius: 10px;
+  background: transparent;
+  color: #c084fc;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #8b5cf622;
+}
+
+/* Light theme */
+body.light-theme {
+  background: #f7f8fc;
+  color: #172033;
+}
+
+body.light-theme .navbar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: #ddd6fe;
+}
+
+body.light-theme .nav-links a,
+body.light-theme .logo,
+body.light-theme .resume-btn {
+  color: #272343;
+}
+
+body.light-theme .menu-btn {
+  color: #272343;
+}
+
+body.light-theme .hero-section,
+body.light-theme .about-section,
+body.light-theme .projects-section,
+body.light-theme .skills-section,
+body.light-theme .experience-section,
+body.light-theme .testimonials-section,
+body.light-theme .contact-section {
+  background: #f7f8fc;
+  color: #172033;
+}
+
+body.light-theme .about-card,
+body.light-theme .project-card,
+body.light-theme .skill-card,
+body.light-theme .timeline-card,
+body.light-theme .testimonial-card,
+body.light-theme .contact-form-wrapper,
+body.light-theme .contact-info {
+  background: #ffffff;
+  color: #172033;
+  border-color: #ddd6fe;
+  box-shadow: 0 8px 25px rgba(31, 41, 55, 0.06);
+}
+
+body.light-theme .hero-content h1,
+body.light-theme .hero-content h2,
+body.light-theme .about-content h2,
+body.light-theme .projects-heading h2,
+body.light-theme .section-heading h2,
+body.light-theme .experience-heading h2,
+body.light-theme .testimonials-heading h2,
+body.light-theme .contact-heading h2 {
+  color: #172033;
+}
+
+body.light-theme .hero-description,
+body.light-theme .about-content p,
+body.light-theme .project-content p,
+body.light-theme .skill-card,
+body.light-theme .timeline-card p,
+body.light-theme .testimonial-message,
+body.light-theme .contact-info p {
+  color: #475569;
+}
+
+body.light-theme .stats-bar {
+  background: #ffffff;
+  border-color: #ddd6fe;
+}
+
+body.light-theme .stats-bar strong {
+  color: #172033;
+}
+
+body.light-theme .stats-bar small {
+  color: #64748b;
+}
+
+body.light-theme .nav-links {
+  background: #ffffff;
+}
+
+@media (max-width: 650px) {
+  .navbar-actions .resume-btn {
+    display: none;
+  }
+
+  .navbar-actions {
+    margin-left: auto;
+    margin-right: 12px;
+  }
 }

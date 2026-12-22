@@ -8,41 +8,32 @@ import {
   Globe,
   Wrench,
 } from "lucide-react";
+import { usePortfolio } from "../context/PortfolioContext";
 
-const skillGroups = [
-  {
-    title: "Programming",
-    icon: Code2,
-    skills: ["Python", "JavaScript", "SQL", "HTML", "CSS"],
-  },
-  {
-    title: "AI & Machine Learning",
-    icon: BrainCircuit,
-    skills: ["Scikit-learn", "Pandas", "NumPy", "Machine Learning", "NLP"],
-  },
-  {
-    title: "Database",
-    icon: Database,
-    skills: ["MySQL", "MongoDB", "SQL Queries"],
-  },
-  {
-    title: "Data Analytics",
-    icon: BarChart3,
-    skills: ["Power BI", "Excel", "Data Visualization", "Statistics"],
-  },
-  {
-    title: "Web Development",
-    icon: Globe,
-    skills: ["React", "Node.js", "Express.js", "Flask"],
-  },
-  {
-    title: "Tools",
-    icon: Wrench,
-    skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook"],
-  },
-];
+const icons = {
+  Programming: Code2,
+  "AI / ML": BrainCircuit,
+  "Python Ecosystem": BarChart3,
+  Backend: Database,
+  Frontend: Globe,
+  Database,
+  "Cloud & Deployment": Wrench,
+  Tools: Wrench,
+};
 
 export default function Skills() {
+  const { portfolio } = usePortfolio();
+  const skills = portfolio?.skills || [];
+
+  const groups = skills.reduce((result, skill) => {
+    const category = skill.category || "Other";
+
+    if (!result[category]) result[category] = [];
+    result[category].push(skill);
+
+    return result;
+  }, {});
+
   return (
     <section className="skills-section" id="skills">
       <div className="section-container">
@@ -58,19 +49,19 @@ export default function Skills() {
             Technical <span>Skills</span>
           </h2>
           <p>
-            Technologies and tools I use to build applications and solve
-            real-world problems.
+            A focused toolkit for turning data into decisions, models into
+            products, and ideas into reliable experiences.
           </p>
         </motion.div>
 
         <div className="skills-grid">
-          {skillGroups.map((group, index) => {
-            const Icon = group.icon;
+          {Object.entries(groups).map(([category, items], index) => {
+            const Icon = icons[category] || Code2;
 
             return (
               <motion.div
                 className="skill-card"
-                key={group.title}
+                key={category}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -81,16 +72,19 @@ export default function Skills() {
                   <div className="skill-icon">
                     <Icon size={22} />
                   </div>
-                  <h3>{group.title}</h3>
+                  <h3>{category}</h3>
                 </div>
 
                 <div className="skill-tags">
-                  {group.skills.map((skill) => (
-                    <span className="skill-tag" key={skill}>
-                      {skill}
+                  {items.map((skill) => (
+                    <span className="skill-tag" key={skill._id}>
+                      {skill.name}
                     </span>
                   ))}
                 </div>
+                {items[0]?.description && (
+                  <p className="skill-summary">{items.map((skill) => skill.description).filter(Boolean)[0]}</p>
+                )}
               </motion.div>
             );
           })}
@@ -99,5 +93,3 @@ export default function Skills() {
     </section>
   );
 }
-
-<Skills />

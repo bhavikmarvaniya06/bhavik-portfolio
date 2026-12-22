@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import axios from "axios";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -10,12 +9,8 @@ import {
   CheckCircle,
   Code,
   ExternalLink,
+  MessageCircle,
 } from "lucide-react";
-
-// Local development and production API URL
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/$/, "");
 
 const contactDetails = [
   {
@@ -63,22 +58,57 @@ export default function Contact() {
     setStatus({ type: "", message: "" });
   }
 
-  async function handleSubmit(event) {
+  function openWhatsApp() {
+    const text = encodeURIComponent(
+      `New portfolio enquiry\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
+    );
+    window.open(`https://wa.me/918128650667?text=${text}`, "_blank", "noopener,noreferrer");
+  }
+
+  function handleSubmit(event) {
     event.preventDefault();
+    setLoading(true);
+    openWhatsApp();
+    setStatus({
+      type: "success",
+      message: "WhatsApp is opening with your message.",
+    });
+    setLoading(false);
+  }
+
+  async function handleEmailSubmit(event) {
+    const form = event.currentTarget.closest("form");
+    if (!form?.reportValidity()) return;
 
     setLoading(true);
-    setStatus({ type: "", message: "" });
+
+    const payload = new FormData();
+    payload.append("name", formData.name);
+    payload.append("email", formData.email);
+    payload.append("_replyto", formData.email);
+    payload.append("subject", formData.subject);
+    payload.append("message", formData.message);
+    payload.append("_subject", `Portfolio enquiry: ${formData.subject}`);
+    payload.append("_template", "table");
+    payload.append("_captcha", "false");
 
     try {
-      const response = await axios.post(
-        `${API_URL}/api/contact`,
-        formData
-      );
-
-      setStatus({
-        type: "success",
-        message: response.data.message,
+      const response = await fetch("https://formsubmit.co/ajax/marvaniyabhavik@gmail.com", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: payload,
       });
+
+      if (!response.ok) {
+        throw new Error(`Email delivery failed with status ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(result.message || "Email delivery was not accepted");
+      }
 
       setFormData({
         name: "",
@@ -86,12 +116,16 @@ export default function Contact() {
         subject: "",
         message: "",
       });
+      setStatus({
+        type: "success",
+        message: "Message delivered to Gmail successfully.",
+      });
     } catch (error) {
       setStatus({
         type: "error",
-        message:
-          error.response?.data?.message ||
-          "Unable to send message. Please try again.",
+        message: error instanceof Error
+          ? error.message
+          : "Unable to deliver the message right now.",
       });
     } finally {
       setLoading(false);
@@ -115,8 +149,8 @@ export default function Contact() {
           </h2>
 
           <p>
-            Have an opportunity, project idea, or just want to connect?
-            Feel free to send me a message.
+            Have an ambitious idea or a role that needs thoughtful technical
+            thinking? Let&apos;s create something useful together.
           </p>
         </motion.div>
 
@@ -243,14 +277,26 @@ export default function Contact() {
                 />
               </div>
 
-              <button
-                type="submit"
-                className="contact-submit"
-                disabled={loading}
-              >
-                {loading ? "Sending..." : "Send Message"}
-                <Send size={18} />
-              </button>
+              <div className="contact-submit-actions">
+                <button
+                  type="submit"
+                  className="contact-submit contact-submit-whatsapp"
+                  disabled={loading}
+                >
+                  {loading ? "Sending..." : "Send via WhatsApp"}
+                  <MessageCircle size={18} />
+                </button>
+
+                <button
+                  type="button"
+                  className="contact-submit contact-submit-email"
+                  onClick={handleEmailSubmit}
+                  disabled={loading}
+                >
+                  {loading ? "Sending..." : "Send to Gmail"}
+                  <Send size={18} />
+                </button>
+              </div>
 
               {status.message && (
                 <div
