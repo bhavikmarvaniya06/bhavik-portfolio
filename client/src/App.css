@@ -543,6 +543,17 @@ body {
   color: #8e8062;
 }
 
+.contact-heading h2 .contact-heading-prefix {
+  color: var(--ivory);
+  font-style: normal;
+  opacity: 1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.2);
+}
+
+.contact-heading h2 .contact-heading-accent {
+  color: #8e8062;
+}
+
 .section-heading p,
 .experience-heading p,
 .contact-heading p {

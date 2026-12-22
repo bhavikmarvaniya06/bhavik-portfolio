@@ -145,7 +145,8 @@ export default function Contact() {
           <span className="contact-tag">GET IN TOUCH</span>
 
           <h2>
-            Let's <span>Connect</span>
+            <span className="contact-heading-prefix">Let&apos;s</span>{" "}
+            <span className="contact-heading-accent">Connect</span>
           </h2>
 
           <p>
