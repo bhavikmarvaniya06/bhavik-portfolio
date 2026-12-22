@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { usePortfolio } from "../context/PortfolioContext";
 
@@ -15,6 +16,7 @@ const baseLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
 
   const [lightMode, setLightMode] = useState(
     () => localStorage.getItem("portfolio-theme") === "light"
@@ -44,6 +46,7 @@ export default function Navbar() {
       .filter(Boolean);
 
     const updateActiveSection = () => {
+      setScrolled(window.scrollY > 24);
       const marker = window.scrollY + window.innerHeight * 0.35;
       let current = "home";
 
@@ -63,21 +66,33 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="navbar">
+      <motion.nav
+        className={`navbar${scrolled ? " is-scrolled" : ""}`}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      >
         <a href="#home" className="logo">
           <span className="logo-box">BM</span>
         </a>
 
         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-          {links.map((link) => (
-            <a
+          {links.map((link, index) => (
+            <motion.a
               key={link}
               href={`#${link.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
               className={activeSection === link.toLowerCase() ? "active" : ""}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.35,
+                delay: 0.18 + index * 0.035,
+                ease: "easeOut",
+              }}
             >
               {link}
-            </a>
+            </motion.a>
           ))}
         </div>
 
@@ -109,7 +124,7 @@ export default function Navbar() {
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
-      </nav>
+      </motion.nav>
 
       <aside className="section-rail" aria-label="Section navigation">
         {links.map((link, index) => (
