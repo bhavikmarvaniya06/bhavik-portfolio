@@ -10,7 +10,7 @@ const portfolio = {
     subtitle:
       "I turn complex information into clear decisions, intelligent systems, and thoughtful digital experiences.",
     profileImage: "",
-    resumeUrl: "/Bhavik_Marvaniya_DataAnalyst.pdf",
+    resumeUrl: "/Bhavik_Marvaniya_Resume.pdf",
     availability: "Available for Opportunities",
   },
   about: {
