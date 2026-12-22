@@ -7,12 +7,50 @@ export default function MotionEngine() {
     if (reducedMotion) return;
 
     const cleanups = [];
+    const progress = document.querySelector(".motion-scroll-progress");
+    const cursorGlow = document.querySelector(".motion-cursor-glow");
+
+    const updateScrollProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = scrollable > 0 ? window.scrollY / scrollable : 0;
+      if (progress) progress.style.transform = `scaleX(${Math.min(1, Math.max(0, percent))})`;
+
+      document.documentElement.style.setProperty(
+        "--page-scroll",
+        `${Math.round(percent * 1000) / 1000}`
+      );
+    };
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    cleanups.push(() => window.removeEventListener("scroll", updateScrollProgress));
+
+    if (cursorGlow) {
+      let glowFrame;
+      const moveGlow = (event) => {
+        cancelAnimationFrame(glowFrame);
+        glowFrame = requestAnimationFrame(() => {
+          cursorGlow.style.transform = `translate3d(${event.clientX - 180}px, ${event.clientY - 180}px, 0)`;
+        });
+      };
+      window.addEventListener("pointermove", moveGlow, { passive: true });
+      cleanups.push(() => {
+        cancelAnimationFrame(glowFrame);
+        window.removeEventListener("pointermove", moveGlow);
+      });
+    }
+
     const revealTargets = document.querySelectorAll(
-      ".about-card, .section-heading, .skill-card, .project-card, .timeline-item, .contact-info, .contact-form-wrapper"
+      ".about-card, .section-heading, .experience-heading, .projects-heading, .skill-card, .project-card, .timeline-item, .contact-info, .contact-form-wrapper"
     );
 
-    revealTargets.forEach((target) => {
-      gsap.set(target, { opacity: 0, y: 28 });
+    revealTargets.forEach((target, index) => {
+      gsap.set(target, {
+        opacity: 0,
+        y: 32,
+        scale: target.classList.contains("skill-card") ||
+          target.classList.contains("project-card") ? 0.96 : 1,
+      });
+      target.style.setProperty("--reveal-index", `${index % 6}`);
     });
 
     const revealObserver = new IntersectionObserver(
@@ -23,8 +61,11 @@ export default function MotionEngine() {
           gsap.to(entry.target, {
             opacity: 1,
             y: 0,
-            duration: 0.75,
+            scale: 1,
+            duration: 0.82,
+            delay: Number(entry.target.style.getPropertyValue("--reveal-index") || 0) * 0.045,
             ease: "power3.out",
+            clearProps: "transform",
           });
           revealObserver.unobserve(entry.target);
         });
@@ -35,9 +76,39 @@ export default function MotionEngine() {
     revealTargets.forEach((target) => revealObserver.observe(target));
     cleanups.push(() => revealObserver.disconnect());
 
-    document.querySelectorAll(".skill-card, .project-card").forEach((card, index) => {
-      card.style.transitionDelay = `${Math.min(index % 3, 2) * 70}ms`;
+    document.querySelectorAll(".skill-card, .project-card, .timeline-card").forEach((card) => {
+      const tilt = (event) => {
+        if (event.pointerType === "touch") return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--card-rx", `${y * -5}deg`);
+        card.style.setProperty("--card-ry", `${x * 7}deg`);
+        card.style.setProperty("--spot-x", `${50 + x * 40}%`);
+        card.style.setProperty("--spot-y", `${50 + y * 40}%`);
+      };
+      const reset = () => {
+        card.style.setProperty("--card-rx", "0deg");
+        card.style.setProperty("--card-ry", "0deg");
+      };
+      card.addEventListener("pointermove", tilt);
+      card.addEventListener("pointerleave", reset);
+      cleanups.push(() => {
+        card.removeEventListener("pointermove", tilt);
+        card.removeEventListener("pointerleave", reset);
+      });
     });
+
+    const portrait = document.querySelector(".portrait-stage");
+    const heroContent = document.querySelector(".hero-content");
+    const updateHeroParallax = () => {
+      if (window.innerWidth < 1050) return;
+      const offset = Math.min(window.scrollY, window.innerHeight);
+      gsap.to(portrait, { y: offset * 0.08, duration: 0.25, overwrite: true });
+      gsap.to(heroContent, { y: offset * 0.035, duration: 0.25, overwrite: true });
+    };
+    window.addEventListener("scroll", updateHeroParallax, { passive: true });
+    cleanups.push(() => window.removeEventListener("scroll", updateHeroParallax));
 
     document.querySelectorAll(".primary-btn, .secondary-btn, .resume-btn").forEach((button) => {
       const move = (event) => {
@@ -59,5 +130,10 @@ export default function MotionEngine() {
     return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
 
-  return null;
+  return (
+    <>
+      <div className="motion-scroll-progress" aria-hidden="true" />
+      <div className="motion-cursor-glow" aria-hidden="true" />
+    </>
+  );
 }
